@@ -8,6 +8,30 @@ Every enquiry form saves to a Google Sheet and sends an email alert to the sales
 
 Built with **React 18** and **Vite 5**. No backend server is needed: it is a static website.
 
+| Desktop | Mobile |
+|---|---|
+| ![Desktop hero](docs/screenshots/desktop-hero.png) | ![Mobile hero](docs/screenshots/mobile-hero.png) |
+
+More screenshots are in [`docs/screenshots/`](docs/screenshots).
+
+---
+
+## What's in this repository
+
+| Folder / file | What it is |
+|---|---|
+| `src/` | The website source code (React) |
+| `public/` | Files copied as-is into the website (favicon) |
+| `index.html` | Page title, Google search / WhatsApp link-preview text, fonts |
+| `google-apps-script/` | The Google Sheet script (`Code.gs`) that saves enquiries and sends alert emails, plus `SETUP.md` |
+| `assets/brand/` | BizOne logo files (PNG + SVG) and brand colours |
+| `docs/requirements/` | The original landing-page brief (.docx / .md) and what has changed since |
+| `docs/screenshots/` | Current screenshots of the site (desktop and mobile) |
+| `.env.example` | The live Google Sheet link; copy it to `.env` before building |
+| `package.json` | Project tools and the `dev` / `build` / `preview` commands |
+
+**Ready-to-upload website:** each release on GitHub has a ZIP of the built site (`bizone-website.zip`). See **Releases** on the right of the repo page.
+
 ---
 
 ## Quick start
@@ -26,7 +50,17 @@ npm run preview      # check the final build: http://localhost:4173
 
 ## Going live on thebizone.com
 
-1. Run `npm run build`.
+### Option A: no coding (upload the ready website)
+
+1. On this GitHub page, open **Releases** (right-hand side) → the latest release → download **`bizone-website.zip`**.
+2. Unzip it. You will see `index.html`, `favicon.svg` and an `assets` folder.
+3. Upload **these files** (not the folder around them) to the main folder of the thebizone.com hosting.
+   On cPanel / Hostinger this folder is usually `public_html`.
+4. Open thebizone.com and submit a test enquiry. Check that a row appears in the Google Sheet and that the alert email arrives.
+
+### Option B: build it yourself (developers)
+
+1. Run `npm install`, copy `.env.example` to `.env`, then run `npm run build`.
 2. Upload **everything inside the `dist/` folder** to the web hosting for thebizone.com.
    Any static host works, for example cPanel / Hostinger file manager, Netlify, Vercel or Cloudflare Pages.
    - **Netlify / Vercel / Cloudflare Pages** settings: build command `npm run build`, output folder `dist`,
@@ -124,6 +158,10 @@ bizone-landing/
 ├─ package.json
 ├─ .env.example                Google Sheet web-app URL (copy to .env)
 ├─ public/favicon.svg          BizOne "Growth 1" mark
+├─ assets/brand/               logo files (PNG, SVG) + brand colours
+├─ docs/
+│  ├─ requirements/            original brief (.docx/.md) + what changed since
+│  └─ screenshots/             current desktop and mobile screenshots
 ├─ google-apps-script/
 │  ├─ Code.gs                  saves enquiries to the sheet + sends the alert email
 │  └─ SETUP.md                 step-by-step Google setup
@@ -143,6 +181,13 @@ bizone-landing/
 ```
 
 ---
+
+## Updating the site later
+
+1. Edit the file (see **Editing the site** above). You can edit directly on GitHub: open the file and click the ✏️ pencil.
+2. Rebuild: run `npm run build` and upload the new `dist/` contents.
+   If the site is connected to Netlify, Vercel or Cloudflare Pages, it rebuilds by itself when you save on GitHub.
+3. After `npm run dev`, check the change on http://localhost:5173.
 
 ## Before launch: checklist
 
